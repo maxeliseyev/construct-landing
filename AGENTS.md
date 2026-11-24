@@ -43,7 +43,7 @@ This repo has no protocol code, so only the rules that apply are listed; all twe
 - **A test that cannot fail is worse than none.** A new claim check is done when breaking the claim in the sibling repo reddens it.
 - **Boring before new.** Static files, no framework, no third-party code.
 - **Temporary has an end and a check.** No "fix later" without a date and something that notices.
-- **Branch and PR, always** (below).
+- **Commits go straight to `main`** (below).
 
 ## Invariants of this repo
 
@@ -56,6 +56,6 @@ This repo has no protocol code, so only the rules that apply are listed; all twe
 
 ## Git and process
 
-- **Never commit on `main`.** Topic branch (`feat|fix|docs|chore|test/<topic>`) from an up-to-date `main`, PR into it; `main` is what a release is built from. Agents push and open the PR only when asked.
-- A commit made on `main` by mistake and not pushed moves with `git branch <topic> && git reset --keep origin/main && git switch <topic>`. Pushed history is never rewritten.
+- **Commit straight to `main`**, no topic branch or PR (owner, 2026-11-24). Only for this repo: the other construct-* repos keep branch + PR. Fetch first, run `npm run check`, name the files you commit.
+- **A push publishes the site** (Vercel builds `main`). Agents push only when asked. Pushed history is never rewritten.
 - Docs go in the vault (`~/Code/construct-docs`), not as ad-hoc markdown here. After work, progress goes into the task note `todo/NNN-*.md` («Ход»); a decision that constrains future work into `decisions/<slug>.md`; one line into `log.md`: `[YYYY-MM-DD HH:MM] note | <topic>`. A session log (`sessions/YYYY-MM-DD-<topic>.md`, with a mandatory `## Why`) only for a root cause or a rejected alternative.
