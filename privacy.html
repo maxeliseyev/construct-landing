@@ -219,7 +219,7 @@
         <header class="page-header" role="banner">
             <div class="container">
                 <h1 data-i18n="privacy.privacy-policy.h11">Privacy Policy</h1>
-                <p class="page-meta" data-i18n="privacy.privacy-policy.p2">Last Updated: October 12, 2026 &nbsp;·&nbsp; Effective Date: March 4, 2026</p>
+                <p class="page-meta" data-i18n="privacy.privacy-policy.p2">Last Updated: November 24, 2026 &nbsp;·&nbsp; Effective Date: March 4, 2026</p>
             </div>
         </header>
 
@@ -340,8 +340,8 @@
                 </ul>
 
                 <h3 data-i18n="privacy.s2_10.h31">2.10 IP Addresses and Connection Metadata</h3>
-                <p data-i18n-html="privacy.s2_10.p2">Connecting to any online service exposes your IP address to its servers at the network layer — this is unavoidable, and Konstruct is no exception. However, we do <strong>not write your raw IP address to our databases</strong>. Rate limits on device registration and proof-of-work challenges use only a <strong>salted, one-way hash</strong> of the address. To rate-limit message sending and key-bundle fetches, the server briefly holds the address itself (for IPv6, its /64 network) in an in-memory counter that expires within about a minute. We keep no IP-to-account mapping.</p>
-                <p data-i18n-html="privacy.s2_10.p3">We do not use your address, or its hashed tag, to build behavioural profiles, link it to your message content, or share it for advertising. But a salted hash <em>reduces</em> exposure rather than perfectly anonymising it — because the IPv4 address space is small, a party holding the secret salt could still test candidate addresses. It removes the raw address from everything we store; it is not a guarantee that your network origin can never be determined by our infrastructure.</p>
+                <p data-i18n-html="privacy.s2_10.p2">Connecting to any online service exposes your IP address to its servers at the network layer — this is unavoidable, and Konstruct is no exception. However, we do <strong>not write your raw IP address to our databases</strong>. Device registration and proof-of-work challenges have <strong>no limit by address</strong>, and the server keeps no trace of the address for them. To rate-limit message sending and key-bundle fetches, the server briefly holds the address itself (for IPv6, its /64 network) in an in-memory counter that expires within about two minutes. We keep no IP-to-account mapping.</p>
+                <p data-i18n-html="privacy.s2_10.p3">We do not use your address to build behavioural profiles, link it to your message content, or share it for advertising. But while you are connected, the server you connect to sees the address the connection comes from; keeping it out of our databases is not a guarantee that your network origin can never be determined by our infrastructure.</p>
                 <p data-i18n-html="privacy.s2_10.p4">If you want to keep your network address off the path entirely, turn on <strong>censorship protection</strong> in Settings, or use a VPN or Tor — though the endpoint that terminates your connection still sees the apparent source address of that connection.</p>
 
                 <h2 data-i18n="privacy.s3.h21">3. Traffic Analysis Protection</h2>
@@ -565,6 +565,6 @@
                 <p style="margin-top: 1rem; font-size: 0.8125rem" data-i18n="privacy.summary.p13">© 2026 Konstruct. Identity is a construct.</p>
             </div>
         </footer>
-            <script src="/site.js?v=a7b7ca063c" defer></script>
+            <script src="/site.js?v=b35cda3392" defer></script>
     </body>
 </html>

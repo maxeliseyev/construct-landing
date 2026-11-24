@@ -357,6 +357,32 @@ for days in (int(d) for d in re.findall(r"(\d+)\s*(?:days|дней|日)", "\n".j
         f"at {RETENTION_DAYS}.",
     )
 
+# ── Registration is not limited by address ───────────────────────────────────
+# Until 2026-11-24 the policy said registration limits used a salted hash of the
+# address; the server removed those limits and the hash (construct-server #188).
+if SERVER.exists():
+    sources = {
+        p: read(p) or ""
+        for d in ("identity-service/src", "crates/construct-auth-service/src", "crates/construct-pow/src")
+        for p in sorted((SERVER / d).rglob("*.rs"))
+        if "tests" not in str(p.relative_to(SERVER))
+    }
+    check("registration-sources", len(sources) > 5,
+          "construct-server is checked out, but the registration code was not found where "
+          "this check reads it. Find where it lives now and read it from there.")
+    readers = [str(p.relative_to(SERVER)) for p, t in sources.items()
+               if re.search(r"x-forwarded-for|x-real-ip|client_ip|remote_addr", t, re.IGNORECASE)]
+    check("registration-reads-no-address", not readers,
+          f"Privacy 2.10 says registration and proof-of-work have no limit by address, but "
+          f"the address is read in: {', '.join(readers)}.")
+else:
+    check("registration-reads-no-address", None, "construct-server not checked out")
+check(
+    "no-hashed-address-claimed",
+    not copy_says(r"salted|с солью|із сіллю|salé\b|tuzlan|ソルト|աղով"),
+    "The copy speaks of a salted hash. The server has hashed no address since 2026-11-24.",
+)
+
 # ── Sealed sender is not a setting ───────────────────────────────────────────
 check(
     "sealed-sender-not-a-switch",
