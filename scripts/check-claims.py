@@ -153,7 +153,7 @@ if copy_says(r"ML-KEM-1024"):
     )
 if copy_says(r"ML-KEM-768"):
     repo_claim(
-        "ml-kem-768-ratchet", CORE, "src/crypto/suite_id.rs", r"ML-KEM-768", True,
+        "ml-kem-768-ratchet", CORE, "src/suite_id.rs", r"ML-KEM-768", True,
         "ML-KEM-768 is claimed but not named in the core's suite definitions.",
     )
 check(
