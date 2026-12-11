@@ -1,0 +1,218 @@
+<!doctype html>
+<html
+    lang="en"
+    data-lang="en"
+    data-i18n-page="terms"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="/theme.js?v=9627f1d8b3"></script>
+        <script src="/lang-redirect.js?v=3ac54e7ab4"></script>
+        <title>Terms of Use — Konstruct</title>
+        <meta name="description" content="The rules for using Konstruct: what is not allowed, how to report someone, and what we answer for." />
+        <link rel="icon" type="image/png" href="favicon.png" />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="apple-touch-icon.png"
+        />
+        <link rel="preload" href="styles.css?v=2f06530a6f" as="style" />
+        <link rel="stylesheet" href="styles.css?v=2f06530a6f" />
+        <style>
+            /* As on the privacy page: numbered sections are plain siblings,
+               so the hairline hangs off the heading. */
+            .terms-content h2 {
+                margin: var(--space-xl) 0 var(--space-md);
+                padding-top: var(--space-xl);
+                border-top: 1px solid var(--border-subtle);
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="page-nav" aria-label="Site navigation">
+            <div class="container">
+                <a href="/" class="nav-logo">Konstruct</a>
+                <div class="nav-panel" id="navPanel">
+                <ul class="nav-links">
+                    <li><a href="/technical" data-i18n="nav.technical">Technical</a></li>
+                    <li><a href="/roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+                    <li><a href="/faq" data-i18n="nav.faq">FAQ</a></li>
+                    <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" data-theme-toggle><span class="lang-trigger-label">THEME::<span data-theme-current>AUTO</span></span></button>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button
+                        type="button"
+                        class="lang-trigger"
+                        data-lang-trigger
+                        aria-expanded="false"
+                        aria-label="Language"
+                    >
+                        <span class="lang-trigger-label"
+                            ><span class="lang-trigger-prefix">LANG::</span
+                            ><span data-lang-current>EN</span></span
+                        >
+                        <span class="lang-trigger-caret" aria-hidden="true"
+                            >▾</span
+                        >
+                    </button>
+                    <ul class="lang-menu" hidden>
+                        <li>
+                            <a
+                                href="/terms"
+                                hreflang="en"
+                                lang="en"
+                                data-lang-btn="en"
+                                class="active"
+                                aria-current="true"
+                            >
+                                <span class="lang-code">EN</span>
+                                <span class="lang-name">English</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/fr/terms"
+                                hreflang="fr"
+                                lang="fr"
+                                data-lang-btn="fr"
+                            >
+                                <span class="lang-code">FR</span>
+                                <span class="lang-name">Français</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/tr/terms"
+                                hreflang="tr"
+                                lang="tr"
+                                data-lang-btn="tr"
+                            >
+                                <span class="lang-code">TR</span>
+                                <span class="lang-name">Türkçe</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ru/terms"
+                                hreflang="ru"
+                                lang="ru"
+                                data-lang-btn="ru"
+                            >
+                                <span class="lang-code">RU</span>
+                                <span class="lang-name">Русский</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/uk/terms"
+                                hreflang="uk"
+                                lang="uk"
+                                data-lang-btn="uk"
+                            >
+                                <span class="lang-code">UA</span>
+                                <span class="lang-name">Українська</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/hy/terms"
+                                hreflang="hy"
+                                lang="hy"
+                                data-lang-btn="hy"
+                            >
+                                <span class="lang-code">HY</span>
+                                <span class="lang-name">Հայերեն</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ja/terms"
+                                hreflang="ja"
+                                lang="ja"
+                                data-lang-btn="ja"
+                            >
+                                <span class="lang-code">JA</span>
+                                <span class="lang-name">日本語</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <button
+                    type="button"
+                    class="nav-burger"
+                    id="navBurger"
+                    aria-expanded="false"
+                    aria-controls="navPanel"
+                    aria-label="Menu"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <header class="page-header" role="banner">
+            <div class="container">
+                <h1 data-i18n="terms.h1">Terms of Use</h1>
+                <p class="page-meta" data-i18n="terms.date">Effective Date: December 11, 2026</p>
+            </div>
+        </header>
+
+        <main class="page-content terms-content">
+            <div class="container">
+                <p data-i18n-html="terms.intro">These are the rules for using Konstruct. By creating an account you agree to them and to the <a href="/privacy">Privacy Policy</a>. If you do not agree, please do not use Konstruct.</p>
+
+                <h2 data-i18n="terms.s1.h">1. Who can use Konstruct</h2>
+                <p data-i18n="terms.s1.p">Konstruct is for people 16 and older.</p>
+
+                <h2 data-i18n="terms.s2.h">2. What is not allowed</h2>
+                <p data-i18n="terms.s2.p">We do not tolerate abusive people or objectionable content. Do not use Konstruct to:</p>
+                <ul>
+                    <li data-i18n="terms.s2.li1">threaten, harass or stalk anyone, or call for violence</li>
+                    <li data-i18n="terms.s2.li2">share sexual content involving children, or intimate images of a person without their consent</li>
+                    <li data-i18n="terms.s2.li3">spread hatred of people for their origin, religion, sex, orientation or disability</li>
+                    <li data-i18n="terms.s2.li4">deceive people: fraud, phishing, posing as someone else</li>
+                    <li data-i18n="terms.s2.li5">send spam or malware</li>
+                    <li data-i18n="terms.s2.li6">attack the service or get into someone else's account</li>
+                    <li data-i18n="terms.s2.li7">do anything else the law forbids</li>
+                </ul>
+
+                <h2 data-i18n="terms.s3.h">3. If someone breaks the rules</h2>
+                <p data-i18n="terms.s3.p">Messages are end-to-end encrypted: we cannot read them, so we cannot look for violations ourselves. You can:</p>
+                <ul>
+                    <li data-i18n-html="terms.s3.li1"><strong>Block the person.</strong> Open their profile and tap Block user: they can no longer write to you or call you.</li>
+                    <li data-i18n-html="terms.s3.li2"><strong>Report them.</strong> Report spam, in the same place, reports the account to us and blocks it. The report contains no messages.</li>
+                    <li data-i18n-html="terms.s3.li3"><strong>Write to us</strong> at <a href="mailto:support@konstruct.cc">support@konstruct.cc</a> if the matter is serious, and attach what you want us to see. If someone is in danger, contact the police first.</li>
+                </ul>
+                <p data-i18n="terms.s3.p2">We act on reports: we can limit an account that breaks the rules, or close it.</p>
+
+                <h2 data-i18n="terms.s4.h">4. Your account</h2>
+                <p data-i18n="terms.s4.p1">What you send belongs to you. We claim no rights to it, and you answer for it.</p>
+                <p data-i18n="terms.s4.p2">The keys to your account are on your device. Without the device and without the recovery phrase nobody can restore the account, and neither can we.</p>
+                <p data-i18n="terms.s4.p3">You can delete your account at any time in the app's settings.</p>
+
+                <h2 data-i18n="terms.s5.h">5. The service</h2>
+                <p data-i18n="terms.s5.p1">Konstruct is free. It is an independent project, and the service comes as is: it may be interrupted, change or close. Do not rely on it for emergency calls.</p>
+                <p data-i18n="terms.s5.p2">As far as the law allows, we are not liable for losses that come from using Konstruct or from its being unavailable. Nothing here takes away rights the law gives you.</p>
+                <p data-i18n="terms.s5.p3">The code is open, under its own licences; these terms are about the service.</p>
+
+                <h2 data-i18n="terms.s6.h">6. Changes</h2>
+                <p data-i18n="terms.s6.p">If these terms change, the new text and its date appear on this page.</p>
+
+                <h2 data-i18n="terms.s7.h">7. Contact</h2>
+                <p><a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
+            </div>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="container">
+                <p data-i18n-html="privacy.summary.p12">Built with Rust, Swift, Kotlin, and a commitment to privacy.<br /> Open source (MPL-2.0 apps · AGPL-3.0 server) · No telemetry · No ads · No compromises</p>
+                <p style="margin-top: 1rem; font-size: 0.8125rem" data-i18n="privacy.summary.p13">© 2026 Konstruct. Identity is a construct.</p>
+                <p style="font-size: 0.8125rem"><a href="/privacy" data-i18n="home.support.privacy-policy">Privacy Policy</a> · <a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
+            </div>
+        </footer>
+            <script src="/site.js?v=90f1cc3835" defer></script>
+    </body>
+</html>

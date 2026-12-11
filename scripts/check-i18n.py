@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("en", "ru", "ja", "hy", "fr", "uk", "tr")
-HTML_FILES = ("index.html", "faq.html", "privacy.html", "technical.html",
+HTML_FILES = ("index.html", "faq.html", "privacy.html", "terms.html", "technical.html",
               "roadmap.html", "add.html", "contact.html")
 
 

@@ -69,7 +69,7 @@ def site_copy() -> str:
     # technical.html carries the post-quantum copy (features, how it works, why) and was not
     # read until 2026-10-01, so a stale claim there passed every run.
     for page in ("index.html", "faq.html", "privacy.html", "crypto.html",
-                 "add.html", "contact.html", "technical.html"):
+                 "add.html", "contact.html", "technical.html", "terms.html"):
         t = read(SITE / page)
         if t:
             parts.append(t)
@@ -122,13 +122,13 @@ print("check-claims: re-deriving site claims from the code\n")
 
 if copy_says(r"PQXDH"):
     repo_claim(
-        "pqxdh-initiator", CORE, "src/orchestration/orchestrator.rs",
+        "pqxdh-initiator", CORE, "src/orchestration/orchestrator/session_opening.rs",
         r"mlkem1024_encapsulate\(&choice\.kyber_public\)", True,
         "The site claims PQXDH but the orchestrator no longer encapsulates to the "
         "peer's Kyber prekey. Either the path moved or PQXDH is gone.",
     )
     repo_claim(
-        "pqxdh-responder", CORE, "src/orchestration/orchestrator.rs",
+        "pqxdh-responder", CORE, "src/orchestration/orchestrator/session_opening.rs",
         r"fn responder_kem", True,
         "No responder-side PQ contribution on iOS — a claimed PQXDH with no receiver.",
     )
@@ -259,37 +259,38 @@ if copy_says(r"discovery is off|not discoverable|until you turn discovery on|п�
 INVITE_TTL_SECONDS = None
 _ttl_sources: dict[str, int | None] = {}
 
-if IOS.exists():
-    t = read(IOS / "ConstructMessenger/Utilities/Constants.swift")
-    m = t and re.search(r"ttlSeconds:\s*TimeInterval\s*=\s*([\d_]+)", t)
-    _ttl_sources["ios"] = int(m.group(1).replace("_", "")) if m else None
+if CORE.exists():
+    # The apps ask the core since 0.88.0 (`inviteLinkTtlSeconds`).
+    t = read(CORE / "src/invite.rs")
+    m = t and re.search(r"LINK_TTL_SECONDS:\s*u32\s*=\s*([\d_]+);", t)
+    _ttl_sources["core"] = int(m.group(1).replace("_", "")) if m else None
 if SERVER.exists():
     t = read(SERVER / "crates/crypto-agility/src/invites.rs")
     m = t and re.search(r"INVITE_TTL_SECONDS:\s*i64\s*=\s*([\d_]+)", t)
     _ttl_sources["server"] = int(m.group(1).replace("_", "")) if m else None
 
 if len(_ttl_sources) == 2:
-    ios_ttl, server_ttl = _ttl_sources["ios"], _ttl_sources["server"]
+    core_ttl, server_ttl = _ttl_sources["core"], _ttl_sources["server"]
     check(
-        "invite-ttl-client-server-agree", None if None in (ios_ttl, server_ttl)
-        else ios_ttl == server_ttl,
-        f"iOS InviteConfig.ttlSeconds={ios_ttl} but construct-server "
+        "invite-ttl-client-server-agree", None if None in (core_ttl, server_ttl)
+        else core_ttl == server_ttl,
+        f"construct-core LINK_TTL_SECONDS={core_ttl} but construct-server "
         f"INVITE_TTL_SECONDS={server_ttl}. The server checks expiry first, so the "
         "shorter one wins and the sender's app shows a link it believes is live.",
     )
-    if ios_ttl == server_ttl:
-        INVITE_TTL_SECONDS = ios_ttl
+    if core_ttl == server_ttl:
+        INVITE_TTL_SECONDS = core_ttl
 else:
-    check("invite-ttl-client-server-agree", None, "both app repos needed to compare")
+    check("invite-ttl-client-server-agree", None, "both repos needed to compare")
 
 # A QR code is shown on a screen for a moment, so it lives far shorter than a
-# link: iOS `InviteConfig.qrTTLSeconds`, Android `InviteConfig.QR_TTL_SECONDS`.
+# link: construct-core `invite::QR_TTL_SECONDS`, which both apps ask for.
 # Until 2026-10-05 this check knew only the link's lifetime and failed copy that
 # correctly said a QR lasts five minutes.
 QR_TTL_SECONDS = None
-if IOS.exists():
-    t = read(IOS / "ConstructMessenger/Utilities/Constants.swift")
-    m = t and re.search(r"qrTTLSeconds:\s*\w+\s*=\s*([\d_]+)", t)
+if CORE.exists():
+    t = read(CORE / "src/invite.rs")
+    m = t and re.search(r"QR_TTL_SECONDS:\s*u32\s*=\s*([\d_]+);", t)
     QR_TTL_SECONDS = int(m.group(1).replace("_", "")) if m else None
 
 # What the copy says, against what the code does. Add a spelling here when the copy
@@ -543,7 +544,7 @@ if donate:
 
 repo_claim(
     "user-id-is-server-random",
-    SERVER, "crates/construct-db/src/lib.rs",
+    SERVER, "crates/construct-db/src/devices.rs",
     r"INSERT INTO users\s*\([^)]*\bid\b[^)]*\)\s*VALUES\s*\(\s*gen_random_uuid\(\)",
     present=True,
     detail="users.id is no longer gen_random_uuid(). The policy says the User ID is a "

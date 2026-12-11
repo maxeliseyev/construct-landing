@@ -8,7 +8,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script src="/theme.js?v=9627f1d8b3"></script>
-        <script src="/lang-redirect.js?v=b6f46b9bb2"></script>
+        <script src="/lang-redirect.js?v=3ac54e7ab4"></script>
         <title>Privacy Policy — Konstruct</title>
         <meta
             name="description"
@@ -219,7 +219,7 @@
         <header class="page-header" role="banner">
             <div class="container">
                 <h1 data-i18n="privacy.privacy-policy.h11">Privacy Policy</h1>
-                <p class="page-meta" data-i18n="privacy.privacy-policy.p2">Last Updated: November 29, 2026 &nbsp;·&nbsp; Effective Date: March 4, 2026</p>
+                <p class="page-meta" data-i18n="privacy.privacy-policy.p2">Last Updated: December 11, 2026 &nbsp;·&nbsp; Effective Date: March 4, 2026</p>
             </div>
         </header>
 
@@ -302,7 +302,7 @@
                 <p data-i18n-html="privacy.s2_3.p12"><strong>Stealth (sealed sender):</strong> always on for eligible user traffic (messages, receipts, call signaling, etc.; a few control paths are excluded by design). Your device omits the Sender User ID from the envelope and seals a signed sender certificate to the recipient's identity key — only the recipient can recover who sent the message; the server cannot. Privacy Pass anonymous tokens can accompany sealed sends for anti-spam; server-side token enforcement is still rolling out. Stealth does not hide message timing, size, or your IP address from the network layer.</p>
 
                 <h3 data-i18n="privacy.s2_4.h31">2.4 Contact Relationships</h3>
-                <p data-i18n="privacy.s2_4.p2">When you add a contact (via QR code or invite link), the server stores a record of that relationship to determine message routing and stream subscription. This allows Konstruct to notify you when a known contact comes online and to subscribe you to their message stream. The record is blinded: both sides are stored as a keyed hash (HMAC-SHA256) of the account id, never as the ids themselves, so a database leak does not hand anyone a readable social graph. Be precise about what that is worth — the key belongs to the server, so this protects the graph from a leak, not from us.</p>
+                <p data-i18n="privacy.s2_4.p2">When you add a contact (via QR code or invite link), the server stores a record of that relationship and uses it to let calls through only between people who have added each other. The record is blinded: both sides are stored as a keyed hash (HMAC-SHA256) of the account id, never as the ids themselves, so a database leak does not hand anyone a readable social graph. Be precise about what that is worth — the key belongs to the server, so this protects the graph from a leak, not from us.</p>
 
                 <h3 data-i18n="privacy.s2_5.h31">2.5 Push Notification Tokens</h3>
                 <p data-i18n="privacy.s2_5.p2">On iOS, to deliver real-time message notifications when the app is in the background (Android uses no push service — the app keeps its own connection):</p>
@@ -319,7 +319,7 @@
 
                 <h3 data-i18n="privacy.s2_7.h31">2.7 Voice and Video Calls</h3>
                 <p data-i18n-html="privacy.s2_7.p2">Voice and video calls are end-to-end encrypted. Call setup — the WebRTC session description (SDP) and ICE connectivity candidates — is exchanged over the <strong>same end-to-end-encrypted message path</strong> as your chats, so our servers cannot read it. Call audio and video use WebRTC's DTLS-SRTP; because the media-encryption keys are exchanged and authenticated inside that end-to-end-encrypted signaling, the media is encrypted end-to-end between the two devices — neither our servers nor any relay we use can decrypt it. Our server is told whether a call starts as a voice or a video call, so that the recipient's phone rings the right way; turning the camera on or off during a call is not sent to it. A relay can tell video from voice by the volume of the encrypted traffic it forwards.</p>
-                <p data-i18n="privacy.s2_7.p3">To connect a call, the two devices exchange candidate network addresses (standard WebRTC ICE) to find a direct path. When a direct connection is not possible, encrypted media is relayed through a TURN server: the relay forwards only encrypted media it cannot read, but it does see the participants' network addresses. This connection metadata is necessary to route the call and is not linked to message content. On iOS, incoming calls are woken via the PushKit VoIP token described in 2.5; the push carries no call content. On Android a call arrives over the app's own connection, with no push. The TURN server runs in the Netherlands.</p>
+                <p data-i18n="privacy.s2_7.p3">Every call goes through a relay (TURN) server that we run, never directly between the two devices, so the person you call does not learn your network address. The relay forwards only encrypted media it cannot read, but it does see the participants' network addresses. This connection metadata is necessary to route the call and is not linked to message content. On iOS, incoming calls are woken via the PushKit VoIP token described in 2.5; the push carries no call content. On Android a call arrives over the app's own connection, with no push. The TURN server runs in the Netherlands.</p>
 
                 <h3 data-i18n="privacy.s2_8.h31">2.8 Media Attachments</h3>
                 <p data-i18n-html="privacy.s2_8.p2">When you send a photo, video, file, or voice message, the attachment is compressed and encrypted on your device (AES-256-GCM under a fresh per-file key) before it is uploaded. The decryption key travels <strong >only inside the end-to-end-encrypted message</strong > to the recipient — it is never sent to, or held by, the media server. The server stores only the opaque encrypted blob, identified by a random media ID, and cannot read its contents.</p>
@@ -343,6 +343,9 @@
                 <p data-i18n-html="privacy.s2_10.p2">Connecting to any online service exposes your IP address to its servers at the network layer — this is unavoidable, and Konstruct is no exception. However, we do <strong>not write your raw IP address to our databases</strong>. Device registration and proof-of-work challenges have <strong>no limit by address</strong>, and the server keeps no trace of the address for them. To rate-limit message sending and key-bundle fetches, the server briefly holds the address itself (for IPv6, its /64 network) in an in-memory counter that expires within about two minutes. We keep no IP-to-account mapping.</p>
                 <p data-i18n-html="privacy.s2_10.p3">We do not use your address to build behavioural profiles, link it to your message content, or share it for advertising. But while you are connected, the server you connect to sees the address the connection comes from; keeping it out of our databases is not a guarantee that your network origin can never be determined by our infrastructure.</p>
                 <p data-i18n-html="privacy.s2_10.p4">If you want to keep your network address off the path entirely, turn on <strong>censorship protection</strong> in Settings, or use a VPN or Tor — though the endpoint that terminates your connection still sees the apparent source address of that connection.</p>
+
+                <h3 data-i18n="privacy.s2_11.h31">2.11 Spam Reports</h3>
+                <p data-i18n="privacy.s2_11.p2">When you report someone, the server stores the identifiers of your device and of the reported device, the reason and the time. The report contains no messages. These records are not currently deleted on a schedule.</p>
 
                 <h2 data-i18n="privacy.s3.h21">3. Traffic Analysis Protection</h2>
                 <p data-i18n-html="privacy.s3.p2">Konstruct implements <strong>padding</strong> and, on iOS, <strong>randomised send-timing jitter</strong> to make it harder for a network observer — or our server — to infer what you send from its size or exact timing. Messages are padded to fixed-size chunks. Attachments (photos, videos, voice notes, files, profile pictures) are padded to size classes, so the server stores a size range rather than the exact size of a file — a file grows by at most 12 %, usually about 3 % (the smallest files are padded up to 4 KB) — and is never told what type of file it is. These mitigations are active by default and require no configuration.</p>
@@ -464,7 +467,7 @@
                         </tr>
                         <tr>
                             <td data-i18n="privacy.s6_4.td20">Contact relationships</td>
-                            <td data-i18n="privacy.s6_4.td21">Currently not removed when a contact is removed or the account is deleted (blinded records; see 8.3)</td>
+                            <td data-i18n="privacy.s6_4.td21">Deleted with either account; not removed when a contact is removed (blinded records; see 8.3)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -478,6 +481,7 @@
                     <li data-i18n-html="privacy.s7_1.li2b"><strong>Hetzner Storage Box</strong> (Germany): holds database and queue backups — 7 daily and 4 weekly. Backups are encrypted before upload; Hetzner holds no key. They contain encrypted mailbox messages, blinded contact links and username hashes; media is not backed up.</li>
                     <li data-i18n-html="privacy.s7_1.li2c"><strong>The TURN server</strong> (Netherlands) <strong>and censorship-protection relays</strong>: forward only encrypted traffic they cannot read, and see the network addresses of connections. Where the relays run is not published.</li>
                     <li data-i18n-html="privacy.s7_1.li3"><strong>Apple APNs:</strong> Receives only your device push token and a generic notification signal (no message content). Subject to Apple's privacy policy.</li>
+                    <li data-i18n-html="privacy.s7_1.li4"><strong>Hugging Face:</strong> only if you download a speech recognition model in the app's settings. It then sees the download request and your network address; your recordings stay on your device.</li>
                 </ul>
 
                 <h3 data-i18n="privacy.s7_2.h31">7.2 Legal Compliance</h3>
@@ -500,7 +504,7 @@
                 <p data-i18n="privacy.s8_3.p2">You can delete your account from within the app settings. Upon deletion:</p>
                 <ul>
                     <li data-i18n="privacy.s8_3.li3">The hash of your username, your User ID and your public key bundle are deleted from the server. The device ID and hash commitment remain in the key-transparency log, which is append-only and from which entries cannot be deleted</li>
-                    <li data-i18n="privacy.s8_3.li4">Blinded contact-link records are not currently removed</li>
+                    <li data-i18n="privacy.s8_3.li4">Blinded contact-link records are deleted, both yours and the ones in which you are the contact</li>
                     <li data-i18n="privacy.s8_3.li5">Your APNs and PushKit VoIP tokens are removed</li>
                     <li data-i18n="privacy.s8_3.li6">Messages in your mailbox expire on the normal retention schedule (up to ~7 days), and from backups as they rotate (up to ~4 weeks)</li>
                     <li data-i18n="privacy.s8_3.li7">Deletion is completed within 24 hours</li>
@@ -563,9 +567,9 @@
             <div class="container">
                 <p data-i18n-html="privacy.summary.p12">Built with Rust, Swift, Kotlin, and a commitment to privacy.<br /> Open source (MPL-2.0 apps · AGPL-3.0 server) · No telemetry · No ads · No compromises</p>
                 <p style="margin-top: 1rem; font-size: 0.8125rem" data-i18n="privacy.summary.p13">© 2026 Konstruct. Identity is a construct.</p>
-                <p style="font-size: 0.8125rem"><a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
+                <p style="font-size: 0.8125rem"><a href="/terms" data-i18n="terms.link">Terms of Use</a> · <a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
             </div>
         </footer>
-            <script src="/site.js?v=d98d226272" defer></script>
+            <script src="/site.js?v=90f1cc3835" defer></script>
     </body>
 </html>

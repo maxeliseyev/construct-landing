@@ -6,7 +6,7 @@
 //   data-i18n-html="key"  → innerHTML (first-party trusted copy only)
 //
 // Two kinds of page:
-//   - content pages (/, /faq, /technical, /roadmap, /privacy) are built per
+//   - content pages (/, /faq, /technical, /roadmap, /privacy, /terms) are built per
 //     language by scripts/build-locales.py — /ru/faq arrives in Russian, marked
 //     <html data-prerendered>. The URL is the language; nothing is fetched or
 //     applied here, and the switcher is a list of links.
@@ -45,7 +45,7 @@
 // again the very next day on the delivery-status keys, with a comment sitting
 // right here telling me to bump it. `scripts/check-i18n.py` now computes the
 // expected value and fails if this line disagrees, so it cannot be forgotten.
-var I18N_CACHE_VER = "303a45a802";
+var I18N_CACHE_VER = "f92e5b6c95";
     var PRERENDERED = document.documentElement.hasAttribute("data-prerendered");
     var dictCache = Object.create(null);
     var currentLang = "en";

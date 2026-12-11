@@ -13,6 +13,7 @@ privacy-first, end-to-end-encrypted messenger project.
 | `/technical` | `technical.html` | How it works |
 | `/roadmap` | `roadmap.html` | Done / in progress / planned |
 | `/privacy` | `privacy.html` | Privacy policy |
+| `/terms` | `terms.html` | Terms of use: what is not allowed, reporting, liability |
 | `/add` | `add.html` | Invite-link landing (iOS Universal Link path) |
 | ~~`/crypto`~~ | `crypto.html` | **Withdrawn** — in `.vercelignore`, `/crypto` redirects to `/faq` |
 | `/c/:userId` | `contact.html` | Contact deep-link landing |

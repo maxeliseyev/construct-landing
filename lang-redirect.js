@@ -27,6 +27,8 @@
         "/roadmap.html": "/roadmap",
         "/privacy": "/privacy",
         "/privacy.html": "/privacy",
+        "/terms": "/terms",
+        "/terms.html": "/terms",
     };
 
     if (document.documentElement.getAttribute("lang") !== "en") return;
