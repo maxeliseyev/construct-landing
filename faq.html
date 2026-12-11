@@ -482,7 +482,7 @@
                             >
                         </summary>
                         <div class="faq-answer">
-                            <p data-i18n-html="faq.encryption.p3">All messages are encrypted on the sender's device before transmission and can only be decrypted on the recipient's device. The server sees only an encrypted stream and routes it — it cannot read the content. Key establishment uses X3DH extended with post-quantum key agreement (<strong>PQXDH</strong>): the sender encapsulates an <strong>ML-KEM-1024</strong> secret to the recipient's Kyber prekey, and that secret goes into the session's initial key alongside the classical ones, which is what limits "record now, decrypt with a quantum computer later". Post-quantum protection covers the very first message, and the app will not establish a session without it. Messages then use Double Ratchet, which rotates keys with every message — and each message also gets its own post-quantum key — so compromising one key exposes neither past nor future messages. Who sent a message is protected post-quantum too, and calls use post-quantum DTLS when both apps offer it. Still classical: the server's signatures (sender certificates, key-transparency heads), device sign-in and account recovery, Privacy Pass tokens and transport TLS; groups do not exist yet; the <a href="https://konstruct-msg.github.io/construct-protocol/01-threat-model.html#post-quantum-coverage">protocol specification</a> lists every layer.</p>
+                            <p data-i18n-html="faq.encryption.p3">All messages are encrypted on the sender's device before transmission and can only be decrypted on the recipient's device. The server sees only an encrypted stream and routes it — it cannot read the content. Key establishment uses X3DH extended with post-quantum key agreement (<strong>PQXDH</strong>): the sender encapsulates an <strong>ML-KEM-1024</strong> secret to the recipient's Kyber prekey, and that secret goes into the session's initial key alongside the classical ones, which is what limits "record now, decrypt with a quantum computer later". Post-quantum protection covers the very first message, and the app will not establish a session without it. Messages then use Double Ratchet, which rotates keys with every message — and each message also gets its own post-quantum key — so compromising one key exposes neither past nor future messages. Who sent a message is protected post-quantum too, and calls use post-quantum DTLS when both apps offer it. Still classical: the server's signatures (sender certificates, key-transparency heads), device sign-in, Privacy Pass tokens and transport TLS; groups do not exist yet; the <a href="https://konstruct-msg.github.io/construct-protocol/01-threat-model.html#post-quantum-coverage">protocol specification</a> lists every layer.</p>
                             </div>
                     </details>
 
@@ -806,7 +806,7 @@
                             >
                         </summary>
                         <div class="faq-answer">
-                            <p data-i18n="faq.technical.p5">Linking a second device isn't available in public builds yet. The native desktop client is on hold; a terminal (TUI) client is in development. Since identity is tied to keys rather than a server account, multi-device support requires a separate key-binding mechanism — we're working on it.</p>
+                            <p data-i18n="faq.technical.p5">Yes, but it is in early beta: something may not work, so do not rely on the second device as your only copy. You link it in the app, from the first device. The new device makes its own keys, the first one vouches for them, and your history can be moved over, encrypted, from one device to the other.</p>
                             </div>
                     </details>
 
@@ -911,6 +911,6 @@
             </div>
         </footer>
 
-        <script src="/site.js?v=90f1cc3835" defer></script>
+        <script src="/site.js?v=c58c8a3248" defer></script>
     </body>
 </html>
