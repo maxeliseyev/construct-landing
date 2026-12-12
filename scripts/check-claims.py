@@ -69,7 +69,7 @@ def site_copy() -> str:
     # technical.html carries the post-quantum copy (features, how it works, why) and was not
     # read until 2026-10-01, so a stale claim there passed every run.
     for page in ("index.html", "faq.html", "privacy.html", "crypto.html",
-                 "add.html", "contact.html", "technical.html", "terms.html"):
+                 "add.html", "contact.html", "technical.html", "terms.html", "support.html"):
         t = read(SITE / page)
         if t:
             parts.append(t)
@@ -845,6 +845,7 @@ APP_LABELS = {
     "faq.security.p3": ("lockdown_mode",),
     "faq.messages.status.failed.name": ("msg_status_failed",),
     "faq.testers.p5": ("diagnostics_logs", "diagnostics_share_logs"),
+    "support.s4.p": ("settings", "account", "delete_my_account"),
 }
 
 

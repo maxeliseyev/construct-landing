@@ -29,6 +29,8 @@
         "/privacy.html": "/privacy",
         "/terms": "/terms",
         "/terms.html": "/terms",
+        "/support": "/support",
+        "/support.html": "/support",
     };
 
     if (document.documentElement.getAttribute("lang") !== "en") return;

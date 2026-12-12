@@ -14,6 +14,7 @@ privacy-first, end-to-end-encrypted messenger project.
 | `/roadmap` | `roadmap.html` | Done / in progress / planned |
 | `/privacy` | `privacy.html` | Privacy policy |
 | `/terms` | `terms.html` | Terms of use: what is not allowed, reporting, liability |
+| `/support` | `support.html` | Support: how to write to us, lost phone, deleting the account (App Store Support URL) |
 | `/add` | `add.html` | Invite-link landing (iOS Universal Link path) |
 | ~~`/crypto`~~ | `crypto.html` | **Withdrawn** — in `.vercelignore`, `/crypto` redirects to `/faq` |
 | `/c/:userId` | `contact.html` | Contact deep-link landing |

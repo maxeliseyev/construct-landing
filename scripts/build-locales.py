@@ -47,6 +47,7 @@ PAGES = {
     "roadmap.html": "/roadmap",
     "privacy.html": "/privacy",
     "terms.html": "/terms",
+    "support.html": "/support",
 }
 
 # Locales a native speaker has read. The others are machine translations from

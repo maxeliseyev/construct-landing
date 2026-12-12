@@ -11,7 +11,7 @@
       "destination": "/:lang/index.html"
     },
     {
-      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms)",
+      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms|support)",
       "destination": "/:lang/:page.html"
     },
     {
@@ -41,6 +41,10 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html"
     }
   ],
   "redirects": [
@@ -184,7 +188,16 @@
       ]
     },
     {
-      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms)?",
+      "source": "/support",
+      "headers": [
+        {
+          "key": "Speculation-Rules",
+          "value": "\"/speculation-rules.json\""
+        }
+      ]
+    },
+    {
+      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms|support)?",
       "headers": [
         {
           "key": "Speculation-Rules",

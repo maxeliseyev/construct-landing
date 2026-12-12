@@ -1,0 +1,195 @@
+<!doctype html>
+<html
+    lang="en"
+    data-lang="en"
+    data-i18n-page="support"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="/theme.js?v=9627f1d8b3"></script>
+        <script src="/lang-redirect.js?v=afc6671a88"></script>
+        <title>Support — Konstruct</title>
+        <meta name="description" content="Help with Konstruct: questions, a lost phone, deleting your account, reporting a security problem." />
+        <link rel="icon" type="image/png" href="favicon.png" />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="apple-touch-icon.png"
+        />
+        <link rel="preload" href="styles.css?v=2f06530a6f" as="style" />
+        <link rel="stylesheet" href="styles.css?v=2f06530a6f" />
+        <style>
+            /* As on the privacy page: numbered sections are plain siblings,
+               so the hairline hangs off the heading. */
+            .support-content h2 {
+                margin: var(--space-xl) 0 var(--space-md);
+                padding-top: var(--space-xl);
+                border-top: 1px solid var(--border-subtle);
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="page-nav" aria-label="Site navigation">
+            <div class="container">
+                <a href="/" class="nav-logo">Konstruct</a>
+                <div class="nav-panel" id="navPanel">
+                <ul class="nav-links">
+                    <li><a href="/technical" data-i18n="nav.technical">Technical</a></li>
+                    <li><a href="/roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+                    <li><a href="/faq" data-i18n="nav.faq">FAQ</a></li>
+                    <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" data-theme-toggle><span class="lang-trigger-label">THEME::<span data-theme-current>AUTO</span></span></button>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button
+                        type="button"
+                        class="lang-trigger"
+                        data-lang-trigger
+                        aria-expanded="false"
+                        aria-label="Language"
+                    >
+                        <span class="lang-trigger-label"
+                            ><span class="lang-trigger-prefix">LANG::</span
+                            ><span data-lang-current>EN</span></span
+                        >
+                        <span class="lang-trigger-caret" aria-hidden="true"
+                            >▾</span
+                        >
+                    </button>
+                    <ul class="lang-menu" hidden>
+                        <li>
+                            <a
+                                href="/support"
+                                hreflang="en"
+                                lang="en"
+                                data-lang-btn="en"
+                                class="active"
+                                aria-current="true"
+                            >
+                                <span class="lang-code">EN</span>
+                                <span class="lang-name">English</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/fr/support"
+                                hreflang="fr"
+                                lang="fr"
+                                data-lang-btn="fr"
+                            >
+                                <span class="lang-code">FR</span>
+                                <span class="lang-name">Français</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/tr/support"
+                                hreflang="tr"
+                                lang="tr"
+                                data-lang-btn="tr"
+                            >
+                                <span class="lang-code">TR</span>
+                                <span class="lang-name">Türkçe</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ru/support"
+                                hreflang="ru"
+                                lang="ru"
+                                data-lang-btn="ru"
+                            >
+                                <span class="lang-code">RU</span>
+                                <span class="lang-name">Русский</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/uk/support"
+                                hreflang="uk"
+                                lang="uk"
+                                data-lang-btn="uk"
+                            >
+                                <span class="lang-code">UA</span>
+                                <span class="lang-name">Українська</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/hy/support"
+                                hreflang="hy"
+                                lang="hy"
+                                data-lang-btn="hy"
+                            >
+                                <span class="lang-code">HY</span>
+                                <span class="lang-name">Հայերեն</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ja/support"
+                                hreflang="ja"
+                                lang="ja"
+                                data-lang-btn="ja"
+                            >
+                                <span class="lang-code">JA</span>
+                                <span class="lang-name">日本語</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <button
+                    type="button"
+                    class="nav-burger"
+                    id="navBurger"
+                    aria-expanded="false"
+                    aria-controls="navPanel"
+                    aria-label="Menu"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <header class="page-header" role="banner">
+            <div class="container">
+                <h1 data-i18n="support.h1">Support</h1>
+            </div>
+        </header>
+
+        <main class="page-content support-content">
+            <div class="container">
+                <p data-i18n-html="support.intro">Most questions are answered in the <a href="/faq">FAQ</a>. If yours is not, write to us.</p>
+
+                <h2 data-i18n="support.s1.h">Write to us</h2>
+                <p><a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
+                <p data-i18n="support.s1.p">Say which phone or computer you use, the version of the app, and what happened.</p>
+                <p data-i18n-html="support.s1.p2"><strong>Never send your recovery phrase or your PIN.</strong> We never ask for them, and whoever asks for them is not us.</p>
+
+                <h2 data-i18n="support.s2.h">A new or lost phone</h2>
+                <p data-i18n="support.s2.p">The keys to your account are on your device. On a new device, choose Restore and enter the 12 words of your recovery phrase. Without the device and without the phrase nobody can restore the account, and neither can we.</p>
+
+                <h2 data-i18n="support.s3.h">If someone bothers you</h2>
+                <p data-i18n-html="support.s3.p">Block or report them from their profile. How it works is in the <a href="/terms">Terms of Use</a>.</p>
+
+                <h2 data-i18n="support.s4.h">Deleting your account</h2>
+                <p data-i18n="support.s4.p">On iPhone and Mac: Settings → Identity → Delete identity.</p>
+                <p data-i18n-html="support.s4.p2">What the server keeps and for how long is in the <a href="/privacy">Privacy Policy</a>.</p>
+
+                <h2 data-i18n="support.s5.h">A security problem</h2>
+                <p data-i18n-html="support.s5.p">Report it privately on <a href="https://github.com/konstruct-msg/construct-core/security/advisories/new">GitHub</a>, not in a public issue.</p>
+            </div>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="container">
+                <p data-i18n-html="privacy.summary.p12">Built with Rust, Swift, Kotlin, and a commitment to privacy.<br /> Open source (MPL-2.0 apps · AGPL-3.0 server) · No telemetry · No ads · No compromises</p>
+                <p style="margin-top: 1rem; font-size: 0.8125rem" data-i18n="privacy.summary.p13">© 2026 Konstruct. Identity is a construct.</p>
+                <p style="font-size: 0.8125rem"><a href="/privacy" data-i18n="home.support.privacy-policy">Privacy Policy</a> · <a href="mailto:support@konstruct.cc">support@konstruct.cc</a></p>
+            </div>
+        </footer>
+            <script src="/site.js?v=5a85eadebe" defer></script>
+    </body>
+</html>
