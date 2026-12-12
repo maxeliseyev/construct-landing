@@ -51,7 +51,7 @@ This repo has no protocol code, so only the rules that apply are listed; all twe
 - **A changed translation needs a new `I18N_CACHE_VER`** in `site.js`; `check-i18n.py` derives it. Without it browsers keep the old dictionary, which looks like a broken language switcher.
 - **Every factual claim is pinned by `check-claims.py`** against `../construct-core`, `../construct-messenger`, `../construct-server` (SKIP if absent). The site once named a retired component as the production transport, a delivery status that does not exist, and the regions where circumvention works.
 - **Two identity spaces:** the User ID is a server-random UUID; what is a hash of the identity key is the Device ID. Never write them as one thing.
-- **No third-party requests** — no analytics, trackers, CDN or Google Fonts (JetBrains Mono is self-hosted in `fonts/`). CSP is `script-src 'self'`, `connect-src 'self'`; changing where scripts or locale JSON load from means changing CSP.
+- **No third-party requests** — no analytics, trackers, CDN or Google Fonts (OpenMono is self-hosted in `fonts/`; how it is cut is in README.md, "Fonts"). CSP is `script-src 'self'`, `connect-src 'self'`; changing where scripts or locale JSON load from means changing CSP.
 - **Product name is `Konstruct` in Latin** in every locale.
 
 ## Git and process

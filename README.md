@@ -213,8 +213,23 @@ None required for the marketing site. Do not put signing private keys or deploy 
 This site practises what the product preaches (see
 [`compliance/no-telemetry-manifesto.md`](https://github.com/konstruct-msg) in the docs):
 
-- **No third-party requests.** No analytics, no trackers, no CDN. Fonts (JetBrains Mono) are
+- **No third-party requests.** No analytics, no trackers, no CDN. Fonts (OpenMono) are
   **self-hosted** in `fonts/` — Google Fonts would leak every visitor's IP.
+
+### Fonts
+
+`fonts/OpenMono-*.woff2` are OpenMono 1.001 (OFL 1.1, `fonts/OpenMono-OFL.txt`; no Reserved Font
+Name, so a cut copy keeps the name), cut from the release's `ttf/` with fontTools to the scripts the
+site uses. The full face is 213 KB; the cut is under 100 KB. To cut it again, for every weight:
+
+```
+pyftsubset ttf/OpenMono-Regular.ttf --flavor=woff2 --output-file=fonts/OpenMono-Regular.woff2 \
+  --unicodes="U+0020-007E,U+00A0-024F,U+0300-036F,U+0370-03FF,U+0400-052F,U+0530-058F,U+2000-206F,U+20A0-20CF,U+2100-215F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-25FF,U+FB13-FB17"
+```
+
+plus any other character the copy uses outside those ranges. OpenMono has no ✓ or ✗:
+`fonts/JetBrainsMono-Marks.woff2` is those two glyphs from JetBrains Mono 2.304 (OFL 1.1), served
+under the same family by `unicode-range`. Weights served: 400, 500, 600, 700 and 400 italic.
 - **No telemetry.** Nothing about a visitor is collected or transmitted.
 - **Security headers** (`vercel.json`): Content-Security-Policy, HSTS, `X-Content-Type-Options`,
   `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`. Scores **A** on

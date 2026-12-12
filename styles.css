@@ -39,9 +39,9 @@
   /* The front page's ASCII backdrop: glyph colour, alpha included. */
   --noise-ink: rgba(232, 232, 232, 0.05);
 
-  /* Typography — JetBrains Mono everywhere, terminal aesthetic */
-  --font-sans: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
-  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  /* Typography — OpenMono everywhere, terminal aesthetic */
+  --font-sans: 'OpenMono', 'OpenMono Marks', 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: 'OpenMono', 'OpenMono Marks', 'SF Mono', Menlo, Consolas, monospace;
 
   /* Spacing scale */
   --space-xs: 0.5rem;
@@ -128,36 +128,58 @@
   }
 }
 
-/* Self-hosted JetBrains Mono — same family as the iOS/macOS app (CTFont).
+/* Self-hosted OpenMono (OFL 1.1, fonts/OpenMono-OFL.txt), cut to the scripts the
+   site is written in: Latin, Cyrillic, Armenian, Greek, punctuation, arrows, box
+   drawing. Japanese falls back to the system font, as before. The cut is in
+   README.md, "Fonts". The apps still use JetBrains Mono.
    No third-party font CDN: Google Fonts would leak every visitor's IP to Google
    (unacceptable on a no-telemetry site) and add an external CSP origin. */
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'OpenMono';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  src: url('/fonts/OpenMono-Regular.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'OpenMono';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  src: url('/fonts/OpenMono-Medium.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'OpenMono';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+  src: url('/fonts/OpenMono-SemiBold.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'OpenMono';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  src: url('/fonts/OpenMono-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'OpenMono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/OpenMono-Italic.woff2') format('woff2');
+}
+/* OpenMono has no ✓ or ✗, which the feature and policy lists use as markers;
+   these two come from JetBrains Mono (OFL 1.1), as they did before. A family of
+   their own, next in the stack: as one more face of 'OpenMono', Chrome matched
+   the weight first, picked the exact 400 and never fetched this file. */
+@font-face {
+  font-family: 'OpenMono Marks';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-Marks.woff2') format('woff2');
+  unicode-range: U+2713, U+2717;
 }
 
 body {
@@ -1161,14 +1183,20 @@ a.fn-marker:focus-visible {
 
 /* Until 2026-08-18 the only way into the beta was a list item far below the
    fold, so the page made its case and then offered nothing to do about it. */
+/* A grid of equal columns, not a wrapping flex row: in a row each button was as
+   wide as its label, and stacked on a phone the two widths sat one above the
+   other, plainly different. Side by side they share the width; below two
+   columns' worth each takes the full width. */
 .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: var(--space-sm, 0.75rem);
+    max-width: 40rem;
     margin-top: var(--space-lg, 1.5rem);
 }
 .hero-cta a {
-    display: inline-block;
+    display: block;
+    text-align: center;
     padding: 0.7rem 1.25rem;
     border-radius: 8px;
     font-size: 0.9375rem;
