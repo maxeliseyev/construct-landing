@@ -165,7 +165,7 @@ check(
 
 if copy_says(r"ML-DSA-65"):
     repo_claim(
-        "ml-dsa-65", CORE, "src/crypto/suites/hybrid.rs", r"MlDsa65", True,
+        "ml-dsa-65", CORE, "src/crypto/hybrid_signature.rs", r"MlDsa65", True,
         "Hybrid ML-DSA-65 signatures are claimed; the core no longer implements them.",
     )
 
@@ -419,6 +419,20 @@ if copy_says(r"no diagnostic log|write no log|no logs? to disk|не пишут.{
         "release-writes-no-log", IOS, "ConstructMessenger/Utilities/LogCollector.swift",
         r"#if DEBUG \|\| INTERNAL_TOOLS", True,
         "The site says release builds write no log to disk; LogCollector's build gate changed.",
+    )
+
+# privacy.s2_12: a Beta records only when asked, and for three days. The text was agreed before the
+# code was in develop, so until then these fail on purpose: the policy must not be published first.
+if copy_says(r"beta version can record a technical log"):
+    repo_claim(
+        "beta-log-off-until-asked", IOS, "ConstructMessenger/Utilities/LogRecording.swift",
+        r"#else\s+static let unset = LogRecording\.off", True,
+        "The policy says a beta records a log only if the person turns it on (privacy.s2_12.p2).",
+    )
+    repo_claim(
+        "beta-log-three-days", IOS, "ConstructMessenger/Utilities/LogRecording.swift",
+        r"static let days = 3\b", True,
+        "The policy says the log is kept for three days at most (privacy.s2_12.p2).",
     )
 
 # ── Anti-spam ────────────────────────────────────────────────────────────────
