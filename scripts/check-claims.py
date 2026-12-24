@@ -681,7 +681,8 @@ for lang in ("en", "ru", "ja", "hy", "fr", "uk", "tr"):
 # contains it, so the answer is always yes and the assertion means nothing. The
 # marker has to be in the SAME string as the mention.
 SOCIAL = r"SLIP-?39|social recovery|социальн\w+ восстановлен|соціальн\w+ відновлен|sosyal kurtarma"
-PLANNED = r"in progress|в работе|planned|roadmap|進行中|not shipped|не выпущено|Աշխատանքի մեջ|En cours|У роботі|Devam edenler"
+PLANNED = r"in progress|в работе|planned|roadmap|進行中|not shipped|не выпущено|Աշխատանքի մեջ|En cours|У роботі|Devam edenler" \
+          r"|запланировано|заплановано|予定|պլանավորված|prévue|planlanıyor"
 
 stray = [ln for ln in COPY.splitlines()
          if re.search(SOCIAL, ln, re.I) and not re.search(PLANNED, ln, re.I)]
