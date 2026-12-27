@@ -860,7 +860,7 @@ APP_LABELS = {
     "faq.security.p3": ("lockdown_mode",),
     "faq.messages.status.failed.name": ("msg_status_failed",),
     "faq.testers.p5": ("diagnostics_logs", "diagnostics_share_logs"),
-    "support.s4.p": ("settings", "account", "delete_my_account"),
+    "support.s4.p": ("settings", "desktop_settings_account", "danger_zone", "delete_account_row"),
 }
 
 

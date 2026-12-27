@@ -426,7 +426,7 @@
   "support.s3.h": "Si quelqu’un vous importune",
   "support.s3.p": "Bloquez-le ou signalez-le depuis son profil. Le fonctionnement est décrit dans les <a href=\"/terms\">Conditions d’utilisation</a>.",
   "support.s4.h": "Supprimer votre compte",
-  "support.s4.p": "Sur iPhone et Mac : Paramètres → Identité → Supprimer l’identité.",
+  "support.s4.p": "Sur iPhone : Paramètres → votre profil en haut → Zone dangereuse → Supprimer le compte. Sur Mac : Paramètres → Compte → Zone dangereuse → Supprimer le compte.",
   "support.s4.p2": "Ce que le serveur conserve, et combien de temps, est dans la <a href=\"/privacy\">Politique de confidentialité</a>.",
   "support.s5.h": "Une faille de sécurité",
   "support.s5.p": "Signalez-la en privé sur <a href=\"https://github.com/konstruct-msg/construct-core/security/advisories/new\">GitHub</a>, pas dans une issue publique.",

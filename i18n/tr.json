@@ -426,7 +426,7 @@
   "support.s3.h": "Biri sizi rahatsız ederse",
   "support.s3.p": "Profilinden engelleyin veya şikâyet edin. Nasıl işlediği <a href=\"/terms\">Kullanım Koşulları</a>’nda.",
   "support.s4.h": "Hesabı silmek",
-  "support.s4.p": "iPhone ve Mac’te: Settings → Identity → Delete identity.",
+  "support.s4.p": "iPhone’da: Settings → en üstteki profiliniz → Danger Zone → Delete account. Mac’te: Settings → Account → Danger Zone → Delete account.",
   "support.s4.p2": "Sunucunun neyi ve ne kadar sakladığı <a href=\"/privacy\">Gizlilik Politikası</a>’nda.",
   "support.s5.h": "Güvenlik açığı",
   "support.s5.p": "Herkese açık bir issue’da değil, <a href=\"https://github.com/konstruct-msg/construct-core/security/advisories/new\">GitHub</a> üzerinden gizli olarak bildirin.",

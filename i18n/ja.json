@@ -426,7 +426,7 @@
   "support.s3.h": "迷惑を受けたら",
   "support.s3.p": "相手のプロフィールからブロックまたは報告できます。仕組みは<a href=\"/terms\">利用規約</a>にあります。",
   "support.s4.h": "アカウントの削除",
-  "support.s4.p": "iPhoneとMacでは：設定 → アイデンティティ → アイデンティティを削除。",
+  "support.s4.p": "iPhoneでは：設定 → 上部のプロフィール → 危険地帯 → アイデンティティを削除。Macでは：設定 → アカウント → 危険地帯 → アイデンティティを削除。",
   "support.s4.p2": "サーバーが何をどれだけの期間保持するかは<a href=\"/privacy\">プライバシーポリシー</a>にあります。",
   "support.s5.h": "セキュリティ問題",
   "support.s5.p": "公開のissueではなく、<a href=\"https://github.com/konstruct-msg/construct-core/security/advisories/new\">GitHub</a>で非公開で報告してください。",

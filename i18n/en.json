@@ -426,7 +426,7 @@
   "support.s3.h": "If someone bothers you",
   "support.s3.p": "Block or report them from their profile. How it works is in the <a href=\"/terms\">Terms of Use</a>.",
   "support.s4.h": "Deleting your account",
-  "support.s4.p": "On iPhone and Mac: Settings → Identity → Delete identity.",
+  "support.s4.p": "On iPhone: Settings → your profile at the top → Danger Zone → Delete account. On Mac: Settings → Account → Danger Zone → Delete account.",
   "support.s4.p2": "What the server keeps and for how long is in the <a href=\"/privacy\">Privacy Policy</a>.",
   "support.s5.h": "A security problem",
   "support.s5.p": "Report it privately on <a href=\"https://github.com/konstruct-msg/construct-core/security/advisories/new\">GitHub</a>, not in a public issue.",

@@ -426,7 +426,7 @@
   "support.s3.h": "Якщо вам докучають",
   "support.s3.p": "Заблокуйте людину або поскаржтеся на неї з її профілю. Як це влаштовано — у <a href=\"/terms\">Правилах користування</a>.",
   "support.s4.h": "Видалення акаунта",
-  "support.s4.p": "На iPhone і Mac: Settings → Identity → Delete identity.",
+  "support.s4.p": "На iPhone: Settings → ваш профіль угорі → Danger Zone → Delete account. На Mac: Settings → Account → Danger Zone → Delete account.",
   "support.s4.p2": "Що сервер зберігає і як довго — у <a href=\"/privacy\">Політиці конфіденційності</a>.",
   "support.s5.h": "Вразливість",
   "support.s5.p": "Повідомте про неї закрито на <a href=\"https://github.com/konstruct-msg/construct-core/security/advisories/new\">GitHub</a>, а не у відкритому issue.",
