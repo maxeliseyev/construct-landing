@@ -11,8 +11,12 @@
       "destination": "/:lang/index.html"
     },
     {
-      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms|support)",
+      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|compare|roadmap|privacy|terms|support)",
       "destination": "/:lang/:page.html"
+    },
+    {
+      "source": "/compare",
+      "destination": "/compare.html"
     },
     {
       "source": "/roadmap",
@@ -152,6 +156,15 @@
       ]
     },
     {
+      "source": "/compare",
+      "headers": [
+        {
+          "key": "Speculation-Rules",
+          "value": "\"/speculation-rules.json\""
+        }
+      ]
+    },
+    {
       "source": "/roadmap",
       "headers": [
         {
@@ -197,7 +210,7 @@
       ]
     },
     {
-      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|roadmap|privacy|terms|support)?",
+      "source": "/:lang(fr|tr|ru|uk|hy|ja)/:page(faq|technical|compare|roadmap|privacy|terms|support)?",
       "headers": [
         {
           "key": "Speculation-Rules",

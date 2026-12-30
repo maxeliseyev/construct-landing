@@ -8,13 +8,13 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script src="/theme.js?v=9627f1d8b3"></script>
-        <script src="/lang-redirect.js?v=afc6671a88"></script>
+        <script src="/lang-redirect.js?v=6ca712accf"></script>
         <title>How it works — Konstruct</title>
         <meta name="description" content="Konstruct technical architecture: gRPC over QUIC, the crypto stack, and what the server can and cannot see." />
         <link rel="icon" type="image/png" href="favicon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-        <link rel="preload" href="styles.css?v=66ef242bb0" as="style" />
-        <link rel="stylesheet" href="styles.css?v=66ef242bb0" />
+        <link rel="preload" href="styles.css?v=adf52d9113" as="style" />
+        <link rel="stylesheet" href="styles.css?v=adf52d9113" />
     </head>
 
     <body>
@@ -173,7 +173,7 @@
                     </ul>
 
                     <h3 id="scope-heading"><span data-i18n="technical.scope.title">What exists today</span></h3>
-                    <p><span data-i18n="home.t4c">A second channel, not a replacement for your main messenger. Today that means one-to-one chats and calls on iOS, one server, an early build. No groups, no channels, no sync between your devices — a second channel does not need them.</span></p>
+                    <p><span data-i18n="home.t4c">Konstruct currently exists as a second communications channel alongside your primary one. Its feature set is minimal: one-to-one chats and calls. It runs on iPhone, Android and desktop, and all of it is beta. Linking a second device of your own is an early beta. There are no groups and no channels.</span></p>
                 </div>
             </section>
 
@@ -338,6 +338,22 @@
                 </div>
             </section>
 
+            <section aria-labelledby="limits-heading" id="limits">
+                <div class="container">
+                    <h2 id="limits-heading"><span data-i18n="technical.limits.title">What this does not protect against</span></h2>
+                    <p class="section-lead" data-i18n="technical.limits.lead">Encryption hides what you write. It does not make you invisible, and these are the places where it stops.</p>
+                    <ul>
+                        <li data-i18n-html="technical.limits.li1"><strong>That you are online, and when.</strong> The server sees who a message is for, its padded size and the time. Your network sees that you connect. Sealed sender takes the author out of the envelope, but somebody who watches addresses and times for long enough can still guess.</li>
+                        <li data-i18n-html="technical.limits.li2"><strong>Who has added whom, from us.</strong> The server keeps contact links as keyed hashes. That protects them if the database leaks. It does not protect them from us, because the key is ours. Blocks are stored as they are.</li>
+                        <li data-i18n-html="technical.limits.li3"><strong>Incoming calls on iPhone, from Apple.</strong> The push that wakes the phone carries the caller's account ID, the ID of the call, its type and the time. We are working on removing this. Message pushes carry no sender and no text.</li>
+                        <li data-i18n-html="technical.limits.li4"><strong>A phone in the wrong hands.</strong> If it is unlocked, or malicious software runs on it, the attacker reads what you read.</li>
+                        <li data-i18n-html="technical.limits.li5"><strong>Losing the 12 words.</strong> Without them and without the device the account is gone. We cannot restore it.</li>
+                        <li data-i18n-html="technical.limits.li6"><strong>A quantum computer, in some layers.</strong> The contents of messages and attachments are covered. Device sign-in, account recovery and the server's signatures still use classical cryptography.</li>
+                    </ul>
+                    <p><a href="https://konstruct-msg.github.io/construct-protocol/01-threat-model.html" data-i18n="technical.specs.threat">Threat model — what this does and does not protect against</a></p>
+                </div>
+            </section>
+
             <!-- ── Where this is written down in full ───────────────────────────
                  The specification is the document that outranks this page: it is
                  versioned beside the code and carries only claims checkable
@@ -370,6 +386,6 @@
             </div>
         </footer>
 
-        <script src="/site.js?v=c6cc9130fa"></script>
+        <script src="/site.js?v=8f505c008c"></script>
     </body>
 </html>

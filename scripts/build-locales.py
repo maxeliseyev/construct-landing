@@ -44,6 +44,7 @@ PAGES = {
     "index.html": "/",
     "faq.html": "/faq",
     "technical.html": "/technical",
+    "compare.html": "/compare",
     "roadmap.html": "/roadmap",
     "privacy.html": "/privacy",
     "terms.html": "/terms",

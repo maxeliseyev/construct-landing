@@ -16,6 +16,7 @@ whether the website still describes it accurately.
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import pathlib
@@ -69,7 +70,8 @@ def site_copy() -> str:
     # technical.html carries the post-quantum copy (features, how it works, why) and was not
     # read until 2026-10-01, so a stale claim there passed every run.
     for page in ("index.html", "faq.html", "privacy.html", "crypto.html",
-                 "add.html", "contact.html", "technical.html", "terms.html", "support.html"):
+                 "add.html", "contact.html", "technical.html", "terms.html", "support.html",
+                 "roadmap.html", "compare.html"):
         t = read(SITE / page)
         if t:
             parts.append(t)
@@ -659,6 +661,81 @@ for lang in ("en", "ru", "ja", "hy", "fr", "uk", "tr"):
         "as voice or video. It does: `hasVideo` goes in InitiateCall so the callee's phone "
         "rings as video (client/specs/VIDEO_CALLS_DESIGN.md, three questions).",
     )
+
+# ── A second device, group chats, desktop builds ─────────────────────────────
+#
+# Until 2026-12-30 /technical said "no sync between your devices" while the FAQ, on the
+# same site, explained how to link one, and the roadmap called the macOS client "on hold"
+# and Windows and Linux "planned" while all three had published builds. One fact told on
+# three pages and corrected on one. Per locale: a sentence left behind in one language is
+# what the reader of that language believes.
+
+NO_SYNC = (r"\bno (?:groups?, (?:no )?channels?,? (?:or|no) )?sync between|нет групп, каналов, синхронизации"
+           r"|немає груп, каналів, синхронізації|pas de synchronisation entre appareils"
+           r"|cihazlar arası senkronizasyon yok|միջև համաժամեցում չկ|端末間の同期もありません")
+for lang in ("en", "ru", "ja", "hy", "fr", "uk", "tr"):
+    check(
+        f"second-device-not-denied-{lang}",
+        not re.search(NO_SYNC, locale_value(lang, "home.t4c"), re.I),
+        f"home.t4c ({lang}) says devices do not sync, and faq.technical.p5 explains how to "
+        "link a second one. Linking and history transfer are in the release build.",
+    )
+    check(
+        f"desktop-builds-on-roadmap-{lang}",
+        all(f"konstruct-msg/{repo}/releases" in locale_value(lang, "home.roadmap.t11")
+            for repo in ("construct-apple", "construct-desktop")),
+        f"home.roadmap.t11 ({lang}) does not link the macOS and the Windows/Linux builds.",
+    )
+
+# ── What the server and Apple do learn ───────────────────────────────────────
+#
+# The FAQ said the server does not see "your contact list", while the policy (2.4) said it
+# keeps contact links as keyed hashes under a key it holds. The policy was right. The limits
+# on /technical name both that and the caller's id in Apple's push, for as long as the
+# server's code does it: when the code stops, these fail and the copy has to follow.
+
+repo_claim(
+    "contact-links-stored", SERVER, "shared/migrations/037_contact_links.sql", r"contact_links", True,
+    "technical.limits.li2, faq.encryption.p5 and compare say contact links are stored as keyed hashes.",
+)
+repo_claim(
+    "caller-id-in-voip-push", SERVER, "crates/construct-apns/src/types.rs", r"pub caller_id: String", True,
+    "The VoIP push no longer names the caller: drop technical.limits.li3, the roadmap item "
+    "(home.roadmap.t10) and the sentence in privacy.s2_5.li4.",
+)
+CONTACT_LIST_DENIED = (r"your contact list|ни списка контактов|ні списку контактів|ni votre liste de contacts"
+                       r"|kişi listenizi görmez|կոնտակտների ցանկը|連絡先一覧も見えません")
+for lang in ("en", "ru", "ja", "hy", "fr", "uk", "tr"):
+    check(
+        f"contact-links-not-denied-{lang}",
+        not re.search(CONTACT_LIST_DENIED, locale_value(lang, "faq.encryption.p5"), re.I),
+        f"faq.encryption.p5 ({lang}) says the server does not see the contact list. It keeps "
+        "contact links as HMACs under its own key (privacy.s2_4.p2).",
+    )
+
+# ── /compare: other people's products change ─────────────────────────────────
+#
+# In the one month before the page was written WhatsApp began its post-quantum rollout and
+# Signal let accounts without a number onto iOS. A comparison nobody re-reads is false
+# within a season, and false about somebody else. Read the sources again, correct the rows,
+# then move data-checked and compare.checked.
+
+COMPARE_MAX_AGE_DAYS = 120
+_checked = re.search(r'data-checked="(\d{4}-\d{2}-\d{2})"', read(SITE / "compare.html") or "")
+_age = (datetime.date.today() - datetime.date.fromisoformat(_checked.group(1))).days if _checked else None
+check(
+    "compare-facts-fresh",
+    _age is not None and 0 <= _age <= COMPARE_MAX_AGE_DAYS,
+    f"/compare was last checked against its sources {_age} days ago (limit {COMPARE_MAX_AGE_DAYS}).",
+)
+check(
+    "compare-date-shown",
+    bool(_checked) and all(
+        _checked.group(1)[:4] in locale_value(lang, "compare.checked")
+        and str(int(_checked.group(1)[8:])) in locale_value(lang, "compare.checked")
+        for lang in ("en", "ru", "ja", "hy", "fr", "uk", "tr")),
+    "compare.checked names another day than data-checked in compare.html.",
+)
 
 # ── Social recovery ──────────────────────────────────────────────────────────
 #

@@ -1,0 +1,270 @@
+<!doctype html>
+<html
+    lang="en"
+    data-lang="en"
+    data-i18n-page="compare"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="/theme.js?v=9627f1d8b3"></script>
+        <script src="/lang-redirect.js?v=6ca712accf"></script>
+        <title>Konstruct compared with Signal, WhatsApp and Telegram</title>
+        <meta name="description" content="Phone number, encryption, post-quantum protection, metadata, groups and source code: Konstruct next to Signal, WhatsApp and Telegram, and when to choose another app." />
+        <link rel="icon" type="image/png" href="favicon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+        <link rel="preload" href="styles.css?v=adf52d9113" as="style" />
+        <link rel="stylesheet" href="styles.css?v=adf52d9113" />
+    </head>
+
+    <body>
+        <nav class="page-nav" aria-label="Site navigation">
+            <div class="container">
+                <a href="/" class="nav-logo">Konstruct</a>
+                <div class="nav-panel" id="navPanel">
+                <ul class="nav-links">
+                    <li><a href="/technical" data-i18n="nav.technical">Technical</a></li>
+                    <li><a href="/roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+                    <li><a href="/faq" data-i18n="nav.faq">FAQ</a></li>
+                    <li><a href="/privacy" data-i18n="nav.privacy">Privacy</a></li>
+                </ul>
+                <button type="button" class="theme-toggle" data-theme-toggle><span class="lang-trigger-label">THEME::<span data-theme-current>AUTO</span></span></button>
+                <div class="lang-switcher" id="langSwitcher">
+                    <button
+                        type="button"
+                        class="lang-trigger"
+                        data-lang-trigger
+                        aria-expanded="false"
+                        aria-label="Language"
+                    >
+                        <span class="lang-trigger-label"
+                            ><span class="lang-trigger-prefix">LANG::</span
+                            ><span data-lang-current>EN</span></span
+                        >
+                        <span class="lang-trigger-caret" aria-hidden="true"
+                            >▾</span
+                        >
+                    </button>
+                    <ul class="lang-menu" hidden>
+                        <li>
+                            <a
+                                href="/compare"
+                                hreflang="en"
+                                lang="en"
+                                data-lang-btn="en"
+                                class="active"
+                                aria-current="true"
+                            >
+                                <span class="lang-code">EN</span>
+                                <span class="lang-name">English</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/fr/compare"
+                                hreflang="fr"
+                                lang="fr"
+                                data-lang-btn="fr"
+                            >
+                                <span class="lang-code">FR</span>
+                                <span class="lang-name">Français</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/tr/compare"
+                                hreflang="tr"
+                                lang="tr"
+                                data-lang-btn="tr"
+                            >
+                                <span class="lang-code">TR</span>
+                                <span class="lang-name">Türkçe</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ru/compare"
+                                hreflang="ru"
+                                lang="ru"
+                                data-lang-btn="ru"
+                            >
+                                <span class="lang-code">RU</span>
+                                <span class="lang-name">Русский</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/uk/compare"
+                                hreflang="uk"
+                                lang="uk"
+                                data-lang-btn="uk"
+                            >
+                                <span class="lang-code">UA</span>
+                                <span class="lang-name">Українська</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/hy/compare"
+                                hreflang="hy"
+                                lang="hy"
+                                data-lang-btn="hy"
+                            >
+                                <span class="lang-code">HY</span>
+                                <span class="lang-name">Հայերեն</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/ja/compare"
+                                hreflang="ja"
+                                lang="ja"
+                                data-lang-btn="ja"
+                            >
+                                <span class="lang-code">JA</span>
+                                <span class="lang-name">日本語</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <button
+                    type="button"
+                    class="nav-burger"
+                    id="navBurger"
+                    aria-expanded="false"
+                    aria-controls="navPanel"
+                    aria-label="Menu"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <header class="page-header" role="banner">
+            <div class="container">
+                <h1 data-i18n="compare.title">Konstruct next to the others</h1>
+                <p><span data-i18n="compare.intro">Signal, WhatsApp and Telegram, compared on what can be checked. In some rows Konstruct loses, and below we say when to choose another app.</span></p>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section aria-labelledby="table-heading" data-checked="2026-12-30">
+                <div class="container">
+                    <h2 id="table-heading"><span data-i18n="compare.table.title">Side by side</span></h2>
+                    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-heading">
+                        <table class="compare-table">
+                            <thead>
+                                <tr><td></td><th scope="col">Konstruct</th><th scope="col">Signal</th><th scope="col">WhatsApp</th><th scope="col">Telegram</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r1.h">Phone number to sign up</th>
+                                    <td data-i18n="compare.r1.k">Not needed</td>
+                                    <td data-i18n="compare.r1.s">Needed; a paid beta option works without one</td>
+                                    <td data-i18n="compare.r1.w">Needed</td>
+                                    <td data-i18n="compare.r1.t">Needed</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r2.h">End-to-end encrypted by default</th>
+                                    <td data-i18n="compare.r2.k">Chats and calls</td>
+                                    <td data-i18n="compare.r2.s">Chats, groups and calls</td>
+                                    <td data-i18n="compare.r2.w">Chats, groups and calls</td>
+                                    <td data-i18n="compare.r2.t">Secret chats and calls only</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r3.h">Post-quantum protection of messages</th>
+                                    <td data-i18n="compare.r3.k">In every chat; no session opens without it</td>
+                                    <td data-i18n="compare.r3.s">Yes; its newer ratchet has been rolling out since October 2025</td>
+                                    <td data-i18n="compare.r3.w">Rolling out since December 2026, one-to-one chats first</td>
+                                    <td data-i18n="compare.r3.t">Not mentioned in its FAQ</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r4.h">Who wrote to whom</th>
+                                    <td data-i18n="compare.r4.k">The author is not in the envelope; the recipient is</td>
+                                    <td data-i18n="compare.r4.s">The author is hidden from the server whenever possible</td>
+                                    <td data-i18n="compare.r4.w">Its policy lists the time, frequency and duration of your interactions</td>
+                                    <td data-i18n="compare.r4.t">Ordinary chats are stored on its servers</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r5.h">Group chats</th>
+                                    <td data-i18n="compare.r5.k">Not yet</td>
+                                    <td data-i18n="compare.r5.s">Yes</td>
+                                    <td data-i18n="compare.r5.w">Yes</td>
+                                    <td data-i18n="compare.r5.t">Yes, not end-to-end encrypted</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r6.h">Open source code</th>
+                                    <td data-i18n="compare.r6.k">Apps, core and server</td>
+                                    <td data-i18n="compare.r6.s">Apps, core and server</td>
+                                    <td data-i18n="compare.r6.w">No</td>
+                                    <td data-i18n="compare.r6.t">Apps, not the server</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" data-i18n="compare.r7.h">Where it runs</th>
+                                    <td data-i18n="compare.r7.k">iPhone, Android, macOS, Windows, Linux; all beta</td>
+                                    <td data-i18n="compare.r7.s">iPhone, Android, desktop</td>
+                                    <td data-i18n="compare.r7.w">iPhone, Android, desktop, web</td>
+                                    <td data-i18n="compare.r7.t">iPhone, Android, desktop, web</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><span data-i18n="compare.checked">Facts about the other apps were checked on 30 December 2026. They change; the sources are at the end of the page.</span></p>
+                </div>
+            </section>
+
+            <section aria-labelledby="else-heading">
+                <div class="container">
+                    <h2 id="else-heading"><span data-i18n="compare.else.title">When to choose another app</span></h2>
+                    <ul>
+                        <li data-i18n-html="compare.else.li1"><strong>Your safety depends on it.</strong> Nobody outside the project has audited Konstruct. Independent cryptographers have <a href="https://eprint.iacr.org/2016/1013">analysed the Signal Protocol</a> since 2016. Use Signal.</li>
+                        <li data-i18n-html="compare.else.li2"><strong>You need groups.</strong> Konstruct has none yet. Signal does.</li>
+                        <li data-i18n-html="compare.else.li3"><strong>You need something finished.</strong> Konstruct is a beta with one server. When that server is down, messages wait.</li>
+                        <li data-i18n-html="compare.else.li4"><strong>Your people are elsewhere and will not move.</strong> You can only write to someone who has Konstruct too.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section aria-labelledby="why-heading">
+                <div class="container">
+                    <h2 id="why-heading"><span data-i18n="compare.why.title">What Konstruct does its own way</span></h2>
+                    <ul>
+                        <li data-i18n-html="compare.why.li1">An account needs no phone number, no email and no payment.</li>
+                        <li data-i18n-html="compare.why.li2">There is no older mode to fall back to: without the post-quantum part a session does not open.</li>
+                        <li data-i18n-html="compare.why.li3">If a network blocks the direct connection, the app changes how it connects by itself.</li>
+                        <li data-i18n-html="compare.why.li4">The code is open, server included, so you can check our column of the table yourself.</li>
+                    </ul>
+                    <p><a href="/technical#limits" data-i18n="compare.limits">What Konstruct does not protect against →</a></p>
+                </div>
+            </section>
+
+            <section aria-labelledby="sources-heading">
+                <div class="container">
+                    <h2 id="sources-heading"><span data-i18n="compare.sources.title">Sources</span></h2>
+                    <ul lang="en">
+                        <li><a href="https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android-beta">Signal: registration without a phone number (Android beta)</a></li>
+                        <li><a href="https://signal.org/blog/spqr/">Signal: the post-quantum ratchet (SPQR)</a></li>
+                        <li><a href="https://signal.org/blog/sealed-sender/">Signal: sealed sender</a></li>
+                        <li><a href="https://github.com/signalapp">Signal: source code</a></li>
+                        <li><a href="https://eprint.iacr.org/2016/1013">A Formal Security Analysis of the Signal Messaging Protocol</a></li>
+                        <li><a href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp: privacy policy</a></li>
+                        <li><a href="https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html">The Hacker News: WhatsApp begins its post-quantum rollout, December 2026</a></li>
+                        <li><a href="https://telegram.org/faq">Telegram: FAQ</a></li>
+                        <li><a href="https://konstruct-msg.github.io/construct-protocol/01-threat-model.html">Konstruct: threat model</a></li>
+                        <li><a href="https://github.com/konstruct-msg">Konstruct: source code</a></li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="container">
+                <p><a href="/" data-i18n="nav.back-home">← Back to home</a></p>
+            </div>
+        </footer>
+
+        <script src="/site.js?v=8f505c008c"></script>
+    </body>
+</html>

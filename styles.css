@@ -961,6 +961,36 @@ section[aria-labelledby="features-heading"] ul li::before {
   margin: 0 0 var(--space-md);
 }
 
+/* The comparison (/compare): five columns do not fit a phone, so the table
+   scrolls inside its own box and the page does not. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.compare-table {
+  min-width: 52rem;
+}
+
+.compare-table th[scope="col"] {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.compare-table th[scope="row"] {
+  width: 20%;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.compare-table th[scope="row"],
+.compare-table td {
+  vertical-align: top;
+}
+
+.compare-table td:nth-child(2) {
+  color: var(--fg);
+}
+
 .page-content h3 {
   font-size: 1.25rem;
   font-weight: 600;

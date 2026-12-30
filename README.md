@@ -11,6 +11,7 @@ privacy-first, end-to-end-encrypted messenger project.
 | `/` | `index.html` | Landing: mission, architecture, no-telemetry, support |
 | `/faq` | `faq.html` | Frequently asked questions |
 | `/technical` | `technical.html` | How it works |
+| `/compare` | `compare.html` | Next to Signal, WhatsApp and Telegram. `data-checked` is the day the facts about them were read; `check-claims.py` fails when it is older than 120 days |
 | `/roadmap` | `roadmap.html` | Done / in progress / planned |
 | `/privacy` | `privacy.html` | Privacy policy |
 | `/terms` | `terms.html` | Terms of use: what is not allowed, reporting, liability |

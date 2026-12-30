@@ -30,7 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # nav, which is how they sat outside this list long enough to freeze at
 # `?v=20260812-lang` while the stylesheet moved on underneath them.
 PAGES = ("index.html", "faq.html", "privacy.html", "terms.html", "support.html", "technical.html",
-         "roadmap.html", "add.html", "contact.html")
+         "roadmap.html", "compare.html", "add.html", "contact.html")
 LANGS = ("en", "ru", "ja", "hy", "fr", "uk", "tr")
 
 check_only = "--check" in sys.argv

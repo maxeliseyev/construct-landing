@@ -23,6 +23,8 @@
         "/faq.html": "/faq",
         "/technical": "/technical",
         "/technical.html": "/technical",
+        "/compare": "/compare",
+        "/compare.html": "/compare",
         "/roadmap": "/roadmap",
         "/roadmap.html": "/roadmap",
         "/privacy": "/privacy",
